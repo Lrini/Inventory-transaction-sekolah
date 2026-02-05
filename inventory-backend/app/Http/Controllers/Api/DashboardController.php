@@ -99,21 +99,27 @@ class DashboardController extends Controller
     }
 
     public function stats()
-    {
+{
     try {
         $totalItems = Item::count();
-        $totalRevenue = Transaction::sum('total_amount');
+
+        // MODIFIKASI: Hanya menjumlahkan transaksi di bulan dan tahun sekarang
+        $currentMonthRevenue = Transaction::whereMonth('transaction_date', now()->month)
+            ->whereYear('transaction_date', now()->year)
+            ->sum('total_amount');
+
         $totalTransactions = Transaction::count();
-        // Pastikan kriteria 'low stock' sesuai keinginan Anda (misal < 10)
+        
+        // Items dengan stok menipis (di bawah 10)
         $lowStockItems = Item::where('stock', '<', 10)->count();
 
         return response()->json([
             'success' => true,
             'data' => [
                 'total_items' => $totalItems,
-                'total_revenue' => (float) $totalRevenue,
+                'total_revenue' => (float) $currentMonthRevenue, // Ini akan reset otomatis setiap ganti bulan
                 'total_transactions' => $totalTransactions,
-                'low_stock_items' => $lowStockItems, // Pastikan nama ini sama dengan di JS
+                'low_stock_items' => $lowStockItems,
             ]
         ]);
     } catch (\Exception $e) {
@@ -122,5 +128,5 @@ class DashboardController extends Controller
             'message' => $e->getMessage()
         ], 500);
     }
-    }
+}
 }
