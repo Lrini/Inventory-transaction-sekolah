@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-gray-800 text-white">
+            <div class="p-4">
+                <h1 class="text-2xl font-bold mb-8">Inventory System</h1>
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="flex items-center px-4 py-3 hover:bg-gray-700 rounded">
+                        <i class="fas fa-chart-line mr-3"></i>Dashboard
+                    </a>
+                    <a href="items.html" class="flex items-center px-4 py-3 hover:bg-gray-700 rounded">
+                        <i class="fas fa-box mr-3"></i>Items
+                    </a>
+                    <a href="categories.html" class="flex items-center px-4 py-3 hover:bg-gray-700 rounded">
+                        <i class="fas fa-tags mr-3"></i>Categories
+                    </a>
+                    <a href="levels.html" class="flex items-center px-4 py-3 hover:bg-gray-700 rounded">
+                        <i class="fas fa-layer-group mr-3"></i>Levels
+                    </a>
+                    <a href="reports.html" class="flex items-center px-4 py-3 bg-blue-600 rounded">
+                        <i class="fas fa-file-alt mr-3"></i>Reports
+                    </a>
+                </nav>
+            </div>
+            <div class="absolute bottom-0 w-64 p-4 border-t border-gray-700">
+                <button onclick="logout()" class="w-full flex items-center px-4 py-3 hover:bg-gray-700 rounded">
+                    <i class="fas fa-sign-out-alt mr-3"></i>Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <div class="bg-white shadow-sm p-4">
+                <h2 class="text-2xl font-bold">Transaction Reports</h2>
+            </div>
+
+            <div class="p-6">
+                <!-- Filter Section -->
+                <div class="bg-white rounded-lg shadow p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4">Filter Reports</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Report Type</label>
+                            <select id="reportType" class="w-full border border-gray-300 rounded px-3 py-2">
+                                <option value="daily">Daily</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="yearly">Yearly</option>
+                                <option value="range">Date Range</option>
+                            </select>
+                        </div>
+                        <div id="dateField">
+                            <label class="block text-gray-700 mb-2">Date</label>
+                            <input type="date" id="reportDate" class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                        <div id="monthField" class="hidden">
+                            <label class="block text-gray-700 mb-2">Month</label>
+                            <select id="reportMonth" class="w-full border border-gray-300 rounded px-3 py-2">
+                                <option value="01">January</option>
+                                <option value="02">February</option>
+                                <option value="03">March</option>
+                                <option value="04">April</option>
+                                <option value="05">May</option>
+                                <option value="06">June</option>
+                                <option value="07">July</option>
+                                <option value="08">August</option>
+                                <option value="09">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                        </div>
+                        <div id="yearField" class="hidden">
+                            <label class="block text-gray-700 mb-2">Year</label>
+                            <input type="number" id="reportYear"
+                                class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                        <div id="startDateField" class="hidden">
+                            <label class="block text-gray-700 mb-2">Start Date</label>
+                            <input type="date" id="startDate" class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                        <div id="endDateField" class="hidden">
+                            <label class="block text-gray-700 mb-2">End Date</label>
+                            <input type="date" id="endDate" class="w-full border border-gray-300 rounded px-3 py-2">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="generateReport()"
+                                class="w-full bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
+                                <i class="fas fa-search mr-2"></i>Generate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 mb-1">Total Transactions</p>
+                                <p id="summaryTransactions" class="text-3xl font-bold text-blue-600">0</p>
+                            </div>
+                            <i class="fas fa-receipt text-4xl text-blue-600"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 mb-1">Total Revenue</p>
+                                <p id="summaryRevenue" class="text-3xl font-bold text-green-600">Rp 0</p>
+                            </div>
+                            <i class="fas fa-wallet text-4xl text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Table -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold">Report Details</h3>
+                        <button onclick="exportReport()"
+                            class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+                            <i class="fas fa-file-excel mr-2"></i>Export to Excel
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="bg-gray-200">
+                                    <th class="px-4 py-2 text-left">Transaction Code</th>
+                                    <th class="px-4 py-2 text-left">Date</th>
+                                    <th class="px-4 py-2 text-left">Items</th>
+                                    <th class="px-4 py-2 text-right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTable">
+                                <tr>
+                                    <td colspan="4" class="px-4 py-8 text-center text-gray-500">
+                                        Select filters and click Generate to view report
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+
+</html>
